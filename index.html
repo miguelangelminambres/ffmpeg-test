@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FFmpeg.wasm — Corte de Clips</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<h1>🎬 FFmpeg.wasm — Test de Corte de Clips</h1>
+<p class="sub">Cortar y unir clips de vídeo 100% en el navegador</p>
+<div id="status" class="st ld">⏳ Cargando FFmpeg...</div>
+
+<div class="sec">
+  <h2>1️⃣ Cargar Vídeo</h2>
+  <div class="up" id="uparea">
+    <p>📂 Haz clic o arrastra un vídeo aquí</p>
+    <p style="font-size:11px;color:#666;margin-top:4px">MP4, MOV, AVI, MKV</p>
+  </div>
+  <input type="file" id="finput" accept="video/*">
+  <div class="fi" id="finfo"></div>
+</div>
+
+<div class="sec" id="sec-player" style="display:none">
+  <h2>2️⃣ Marcar IN / OUT</h2>
+  <video id="vid" controls></video>
+  <div class="ctrl">
+    <span class="td" id="curtime">0:00.0</span>
+    <button class="bp" id="btn-in">▶ IN [I]</button>
+    <button class="bd" id="btn-out">◼ OUT [O]</button>
+    <button class="bs" data-sk="-5">⏪-5s</button>
+    <button class="bs" data-sk="5">⏩+5s</button>
+    <button class="bs" data-sk="-1">◀-1s</button>
+    <button class="bs" data-sk="1">▶+1s</button>
+  </div>
+  <div class="io">
+    <div><label>IN</label><div class="mk i" id="mkin">--:--</div></div>
+    <div><label>OUT</label><div class="mk o" id="mkout">--:--</div></div>
+    <div><label>Duración</label><div class="dur" id="mkdur">--</div></div>
+    <div style="flex:1"></div>
+    <button class="be" id="btncut" disabled>✂️ Cortar Clip MP4</button>
+  </div>
+  <div class="pb" id="pb1"><div class="f" id="pf1"></div></div>
+</div>
+
+<div class="sec res" id="sec-res">
+  <h3>✅ Clip exportado</h3>
+  <video id="resvid" controls></video>
+  <div class="ctrl" style="margin-top:8px">
+    <button class="bp" id="btn-dl">💾 Descargar MP4</button>
+    <span class="fi" id="resinfo"></span>
+  </div>
+</div>
+
+<div class="sec" id="sec-pl" style="display:none">
+  <h2>3️⃣ Playlist — Unir clips</h2>
+  <div id="pllist" style="margin-bottom:10px"></div>
+  <div class="ctrl">
+    <button class="be" id="btnmerge" disabled>🎞️ Renderizar playlist</button>
+    <button class="bs" id="btn-clear">🗑️ Limpiar</button>
+  </div>
+  <div class="pb" id="pb2"><div class="f" id="pf2"></div></div>
+</div>
+
+<div class="sec"><h2>📋 Log</h2><div class="log" id="log"></div></div>
+
+<script type="module" src="/main.js"></script>
+</body>
+</html>

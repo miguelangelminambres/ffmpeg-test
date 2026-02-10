@@ -1,0 +1,29 @@
+═══════════════════════════════════════════════
+  FFmpeg.wasm — Test de Corte de Clips
+═══════════════════════════════════════════════
+
+REQUISITOS:
+  - Node.js instalado (https://nodejs.org)
+
+PASOS:
+
+  1. Abre una terminal/CMD en esta carpeta
+
+  2. Instala dependencias:
+     npm install
+
+  3. Ejecuta el servidor de desarrollo:
+     npm run dev
+
+  4. Se abrirá en http://localhost:5173
+     (Vite ya pone los headers correctos para SharedArrayBuffer)
+
+PARA DESPLEGAR EN VERCEL:
+
+  Opción A - desde terminal:
+     npx vercel
+
+  Opción B - desde web:
+     1. Haz "npm run build"
+     2. Sube la carpeta "dist" a vercel.com
+     3. El vercel.json configura los headers automáticamente

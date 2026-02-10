@@ -1,0 +1,21 @@
+{
+  "name": "ffmpeg-prod",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "postinstall": "node -e \"const fs=require('fs');const p='public';if(!fs.existsSync(p))fs.mkdirSync(p);fs.copyFileSync('node_modules/@ffmpeg/core/dist/esm/ffmpeg-core.js',p+'/ffmpeg-core.js');fs.copyFileSync('node_modules/@ffmpeg/core/dist/esm/ffmpeg-core.wasm',p+'/ffmpeg-core.wasm');console.log('  ✓ Core ESM files copiados a public/')\"",
+    "dev": "vite --open",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@ffmpeg/core": "^0.12.6",
+    "@ffmpeg/ffmpeg": "^0.12.10",
+    "@ffmpeg/util": "^0.12.1",
+    "vite": "^5.4.21"
+  }
+}
